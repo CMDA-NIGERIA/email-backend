@@ -1,0 +1,6 @@
+import{k as i}from"./index-BqmhNDEe.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const l=i("Paperclip",[["path",{d:"M13.234 20.252 21 12.3",key:"1cbrk9"}],["path",{d:"m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486",key:"1pkts6"}]]),n=5,m=5*1024*1024;function h(e){let r="";for(let t=0;t<e.length;t+=32768)r+=String.fromCharCode(...e.subarray(t,t+32768));return btoa(r)}async function y(e,a){if(!(e!=null&&e.length))return a;const r=[...a];for(const t of Array.from(e)){if(r.length>=n)throw new Error(`Maximum ${n} attachments allowed per email`);if(r.reduce((c,s)=>c+s.sizeBytes,0)+t.size>m)throw new Error("Total attachment size cannot exceed 5 MB");if(t.size===0)throw new Error(`File "${t.name}" is empty`);const o=new Uint8Array(await t.arrayBuffer());r.push({filename:t.name,contentType:t.type||"application/octet-stream",content:h(o),sizeBytes:t.size})}return r}function f(e){return e.map(({filename:a,contentType:r,content:t})=>({filename:a,contentType:r,content:t}))}export{l as P,y as r,f as s};
